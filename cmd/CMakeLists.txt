@@ -1,14 +1,13 @@
-# Copyright 2023-2025 DreamWorks Animation LLC
+# Copyright Contributors to the MoonRay project.
 # SPDX-License-Identifier: Apache-2.0
+# https://github.com/OpenMoonRay
 
-# find QT if using moonray_gui
-find_package(Qt5
-    COMPONENTS
-        Core
-        Gui
-        OpenGL)
-
-if(Qt5_FOUND)
+if(BUILD_QT_APPS)
+    find_package(Qt5 REQUIRED
+        COMPONENTS
+            Core
+            Gui
+            OpenGL)
     add_subdirectory(moonray_gui)
 endif()
 

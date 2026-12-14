@@ -1,5 +1,6 @@
-# Copyright 2023-2024 DreamWorks Animation LLC
+# Copyright Contributors to the MoonRay project.
 # SPDX-License-Identifier: Apache-2.0
+# https://github.com/OpenMoonRay
 
 cmake_minimum_required (VERSION 3.23.1)
 
@@ -13,6 +14,11 @@ list(APPEND CMAKE_MESSAGE_CONTEXT ${PROJECT_NAME})
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 include(OMR_Platform)
+
+if(PROJECT_IS_TOP_LEVEL)
+    include(OMR_QtApps)
+    omr_configure_qt_apps(Core Gui OpenGL)
+endif()
 
 option(ABI_SET_VERSION "Enable the abi-version option" OFF)
 if(ABI_SET_VERSION)
